@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets (all LLM settings files except the example)
+.env
+.env.*
+!.env.example
+
+# Downloaded docs, processed data and vector DB (rebuilt by `python -m scripts.ingest`)
+data/raw/*
+data/processed/*
+data/keyword_index.sqlite
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+chroma_db/
+
+# Editors / OS / Office lock files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+
+# Packaged deliverables
+dist/
+report/*.pdf

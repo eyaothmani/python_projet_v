@@ -1,0 +1,52 @@
+# Versioned Technical Documentation Assistant
+
+A RAG assistant that answers questions about the **Python 3.11** and **Python 3.12** documentation,
+always from the **correct version**, with citations. End-of-course project, *AI Engineering* module.
+
+**Documentation:** [architecture](docs/ARCHITECTURE.md) · [technical report (LaTeX)](report/main.tex) ·
+[demo script](docs/DEMO_SCRIPT.md) · [defense Q&A](docs/DEFENSE_QA.md) ·
+[specification (Word)](docs/Cahier_des_Charges.docx) · [team guide](docs/GUIDE_EQUIPE.md) ·
+[technical guide (FR)](docs/GUIDE_TECHNIQUE.md) · [presentation](docs/Presentation_soutenance.pptx)
+
+## Quickstart (5 commands)
+
+```bash
+python -m venv .venv && .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+python -m scripts.ingest                                 # download + index (~15-20 min on CPU the first time)
+python -m streamlit run app/streamlit_app.py             # web UI on http://localhost:8501 (needs .env)
+python -m scripts.run_eval                               # retrieval benchmark, no LLM key needed
+```
+
+Other entry points: `python -m scripts.ask "question" --version 3.12` (command line),
+`python -m scripts.demo_mcp_client` (MCP server + its 3 tools; `--search-only` needs no LLM),
+`python -m scripts.run_eval --generation --name groq` (generation benchmark), `python -m pytest` (41 tests).
+
+
+
+## Data
+
+The official plain-text documentation archives are downloaded from `docs.python.org/<version>/download.html`.
+Only a subset is kept (see `src/config.py`):
+
+- `tutorial/*` (whole tutorial)
+- `library/`: os, pathlib, asyncio, asyncio-task, asyncio-runner, typing, json, re, datetime, collections,
+  itertools, subprocess, logging, argparse
+- `whatsnew/3.11` and `whatsnew/3.12` (3.12 only)
+
+Each page is split into **sections** (one per heading). Every section carries its metadata:
+`section_id` (stable, e.g. `3.12/library/asyncio-task#task-groups`), `version`, `doc_type`, `module`,
+`doc_path`, `title`, `heading_path`, `level`, `source_url`.
+
+## Chunking and index updates
+
+- Sections longer than 1500 characters are split (150 characters of overlap); each chunk starts with
+  a header such as `Python 3.12 | Coroutines and Tasks > Task Groups` so the embedding knows its context.
+- Chunk ID = `<section_id>::<n>` (stable) and each chunk stores a SHA-256 `content_hash`.
+- Chunks are stored in a local Chroma collection (`chroma_db/`) with the `BAAI/bge-small-en-v1.5` embeddings.
+- On re-ingestion of a version: new IDs are added, changed hashes are updated, unchanged chunks are skipped,
+  and IDs that no longer exist are deleted. No duplicates, and other versions are never touched.
+- The same chunks are written to a **persistent keyword index** (SQLite FTS5, `data/keyword_index.sqlite`)
+  used for BM25 search: nothing is rebuilt in memory when the assistant starts.
+
+Current index: 1133 chunks (3.11) + 1291 chunks (3.12).
