@@ -3,11 +3,6 @@
 A RAG assistant that answers questions about the **Python 3.11** and **Python 3.12** documentation,
 always from the **correct version**, with citations. End-of-course project, *AI Engineering* module.
 
-**Documentation:** [architecture](docs/ARCHITECTURE.md) · [technical report (LaTeX)](report/main.tex) ·
-[demo script](docs/DEMO_SCRIPT.md) · [defense Q&A](docs/DEFENSE_QA.md) ·
-[specification (Word)](docs/Cahier_des_Charges.docx) · [team guide](docs/GUIDE_EQUIPE.md) ·
-[technical guide (FR)](docs/GUIDE_TECHNIQUE.md) · [presentation](docs/Presentation_soutenance.pptx)
-
 ## Quickstart (5 commands)
 
 ```bash
