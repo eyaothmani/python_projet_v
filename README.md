@@ -45,3 +45,21 @@ Each page is split into **sections** (one per heading). Every section carries it
   used for BM25 search: nothing is rebuilt in memory when the assistant starts.
 
 Current index: 1133 chunks (3.11) + 1291 chunks (3.12).
+## Ingestion pipeline (data layer)
+
+`python -m scripts.ingest [--versions 3.11 3.12] [--force-download]` runs six steps for each version:
+
+| Step | Module | What it does |
+|---|---|---|
+| 1. Download | `archive.py`, `download.py` | Reads the official download page, finds the plain-text zip, downloads it once (skipped if already on disk, `--force-download` to refresh) and extracts only the pages of the project subset. The previous extraction is removed first, so no stale pages remain. |
+| 2. Parse | `headings.py`, `section.py`, `parse.py` | Detects the Sphinx headings (one underline character per level), splits each page into sections and builds the stable `section_id`. A title that appears twice in a page gets a suffix (`#basic-use-2`); sections without body text and `[image]` placeholders are dropped. |
+| 3. Save | `sections_io.py` | Writes the sections of a version to `data/processed/<version>_sections.jsonl`. |
+| 4. Chunk | `chunk.py` | Splits long sections (1500 characters, 150 overlap), adds the context header and the SHA-256 `content_hash`. |
+| 5. Vector index | `store.py`, `index.py` | Embeds with `BAAI/bge-small-en-v1.5` into Chroma; only new or changed chunks are embedded, removed ones are deleted. |
+| 6. Keyword index | `keyword_index.py` | Rewrites the SQLite FTS5 (BM25) rows of the version. |
+
+At the end, the script prints one summary per version: pages, sections per `doc_type`, chunks, and the
+vector index changes (`added`, `updated`, `deleted`, `unchanged`).
+
+Tests of this layer (no download and no embedding model needed, they use fakes):
+`python -m pytest tests/test_parse.py tests/test_section.py tests/test_chunk_index.py tests/test_keyword_index.py`
