@@ -1,0 +1,25 @@
+/* Inspector: source metadata, check_answer verdict and pipeline trace. */
+/* inspector */
+.insp-head { font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.insp-empty { padding: 30px 6px; line-height: 1.6; }
+.insp-row { display: flex; justify-content: space-between; margin: 14px 0 8px; }
+.insp-title { font-size: 1.35rem; font-weight: 500; margin: 10px 0 4px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 14px 0; }
+.grid .k { font-size: 0.65rem; color: var(--muted); }
+.grid .v { font-size: 0.85rem; }
+.excerpt { background: #fafaf8; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; color: #4a4945; line-height: 1.5; }
+.verdict { border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.85rem; animation: fadeUp .4s ease both; }
+.verdict.okbox { background: var(--green-bg); border: 1px solid #bfe3cb; color: var(--green); }
+.verdict.warn { background: var(--amber-bg); border: 1px solid #efd9a8; color: var(--amber); }
+.verdict.info { background: #f1f2f6; border: 1px solid #dcdfea; color: #5a6075; }
+.why { margin: 10px 0 6px; }
+.check { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; font-size: 0.85rem; padding: 4px 0; }
+.trace { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 14px; background: #fcfcfa; }
+.trace-head { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 6px; }
+.trace-row { display: grid; grid-template-columns: 1fr auto 52px; gap: 10px; padding: 3px 0; animation: fadeUp .35s ease both; }
+.trace-row span:last-child { text-align: right; }
+.trace-row.run { color: var(--bronze); }
+.spin { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--bronze); border-right-color: transparent;
+  border-radius: 50%; margin-right: 8px; vertical-align: -1px; animation: spin .8s linear infinite; }
+.trace-foot { margin-top: 6px; font-size: 0.68rem; }
+.st-key-inspector [data-testid="stLinkButton"] a { background: var(--bronze); color: #fff !important; border: none; font-weight: 600; }

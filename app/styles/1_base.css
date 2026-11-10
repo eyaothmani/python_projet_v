@@ -1,0 +1,36 @@
+/* Base: theme colours, Streamlit chrome, generic classes and animations. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --line: #e6e4de; --text: #1d1d1b; --muted: #77756f;
+  --bronze: #b4761c; --bronze-dark: #95600f; --green: #2e9e5b; --green-bg: #eaf6ee;
+  --amber: #c98a1b; --amber-bg: #fbf3e2; --red: #c8442b; --v311: #c98a1b; --v312: #1a9a8a; --sel: #7c83d6;
+  --mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+/* ---------- Streamlit chrome */
+header[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer { display: none !important; }
+[data-testid="stAppViewContainer"], .stApp { background: var(--bg); }
+.block-container { padding: 0.6rem 1.6rem 3.5rem !important; max-width: 1500px; }
+html, body, [class*="css"], .stMarkdown, p, div, span, button, input { font-family: "Inter", system-ui, sans-serif; }
+.stMarkdown p { color: var(--text); }
+
+/* ---------- generic */
+.mono { font-family: var(--mono) !important; letter-spacing: 0.02em; }
+.small { font-size: 0.78rem; }
+.muted { color: var(--muted); }
+.accent { color: var(--bronze); }
+.ok { color: var(--green); }
+.bad { color: var(--red); }
+.chips { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip { border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; font-size: 0.72rem; color: var(--muted); background: #fff; }
+.chip.ok { color: var(--green); border-color: #bfe3cb; background: var(--green-bg); }
+.chip.warn { color: var(--amber); border-color: #efd9a8; background: var(--amber-bg); }
+.chip.sel { color: var(--sel); border-color: #cfd2f3; background: #f2f3fd; }
+.ver { border-radius: 4px; padding: 2px 7px; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: #fff; }
+.ver.v311 { background: var(--v311); }
+.ver.v312 { background: var(--v312); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46,158,91,.55); } 70% { box-shadow: 0 0 0 8px rgba(46,158,91,0); } 100% { box-shadow: 0 0 0 0 rgba(46,158,91,0); } }
+@keyframes spin { to { transform: rotate(360deg); } }

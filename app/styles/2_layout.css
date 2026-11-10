@@ -1,0 +1,30 @@
+/* Layout: top bar, footer, panels and the question form. */
+/* ---------- top bar and footer */
+.topbar { display: flex; justify-content: space-between; align-items: center; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+.logo { border: 1.5px solid var(--bronze); color: var(--bronze); border-radius: 6px; padding: 1px 6px; font-family: var(--mono); font-size: 0.8rem; }
+.sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.status { color: var(--green); display: flex; align-items: center; gap: 8px; }
+.pulse, .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; }
+.footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 28px; padding: 8px 26px; background: var(--panel);
+  border-top: 1px solid var(--line); color: var(--green); z-index: 100; }
+.footer .dot { margin-right: 6px; }
+
+/* ---------- panels (keyed Streamlit containers) */
+.st-key-main_panel, .st-key-results, .st-key-inspector { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+.st-key-inspector { position: sticky; top: 10px; }
+.st-key-results { margin-top: 14px; }
+.crumbs { margin-bottom: 4px; }
+.headline { font-size: 1.9rem; font-weight: 500; color: var(--text); margin: 2px 0 14px; letter-spacing: -0.01em; }
+.tool-row { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-bottom: none;
+  border-radius: 8px 8px 0 0; padding: 9px 14px; font-size: 0.82rem; }
+.hints { display: flex; gap: 8px; align-items: center; margin: 2px 0 6px; }
+.hints .muted { margin-left: auto; }
+
+/* query form */
+[data-testid="stForm"] { border: 1px solid var(--line) !important; border-radius: 0 0 8px 8px !important; padding: 12px 14px !important; }
+.stTextInput input { font-size: 1.05rem; border-color: var(--line); }
+[data-testid="stFormSubmitButton"] button { background: var(--bronze) !important; border-color: var(--bronze) !important; color: #fff !important; font-weight: 600; }
+[data-testid="stFormSubmitButton"] button:hover { background: var(--bronze-dark) !important; }
+div[data-testid="stSegmentedControl"] button[aria-checked="true"], .stSegmentedControl button[kind="segmented_controlActive"] { color: var(--bronze) !important; border-color: var(--bronze) !important; }

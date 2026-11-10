@@ -1,0 +1,29 @@
+/* Results: answer box, source map cards and legend. */
+/* answer */
+.section-row { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 6px; }
+.label { font-size: 0.75rem; color: var(--muted); }
+.st-key-answer_box { border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px; background: #fcfcfa; animation: fadeUp .4s ease both; }
+
+/* source map */
+.map-title { font-size: 1.15rem; font-weight: 600; margin-top: 22px; }
+.query-row { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0 12px; }
+.q { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--bronze); color: var(--bronze); display: flex; align-items: center; justify-content: center; }
+.qtext { flex: 1; font-size: 0.9rem; }
+.col-head { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 8px 2px; margin-bottom: 8px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fff; animation: fadeUp .45s ease both; animation-delay: var(--d); }
+.card.selected { border-color: var(--sel); background: #f7f8fe; box-shadow: 0 0 0 3px #eceefc; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-title { font-size: 1.02rem; font-weight: 500; margin: 8px 0 4px; color: var(--text); }
+.card-path { min-height: 2.2em; }
+.foot { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; font-size: 0.8rem; }
+.foot.cited { color: var(--green); }
+.foot.retrieved { color: var(--amber); }
+.empty { border: 1px dashed var(--line); border-radius: 8px; padding: 14px; background: #fafaf8; text-align: center; }
+[class*="st-key-inspect_"] button { border: none !important; background: transparent !important; color: var(--muted) !important;
+  font-size: 0.75rem !important; padding: 0 !important; min-height: 0 !important; }
+[class*="st-key-inspect_"] { display: flex; justify-content: flex-end; margin: -6px 0 6px; }
+[class*="st-key-inspect_"] button:hover { color: var(--bronze) !important; }
+.legend { display: flex; gap: 18px; align-items: center; color: var(--muted); margin-top: 8px; }
+.legend .right { margin-left: auto; }
+.sq { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.sq.green { background: var(--green); } .sq.amber { background: var(--amber); } .sq.line { border: 1.5px solid var(--sel); }

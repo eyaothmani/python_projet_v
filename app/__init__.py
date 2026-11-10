@@ -1,1 +1,1 @@
-"""Web application package."""
+"""Web interface (Streamlit)."""
