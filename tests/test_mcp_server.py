@@ -37,3 +37,4 @@ def test_llm_tools_pass_intent_and_versions(monkeypatch):
     _, result = call("find_troubleshooting_steps", {"error_or_problem": "err", "version": "3.11"})
     assert data_of(result)["answer"] == "troubleshoot answer"
     assert data_of(result)["sources"][0]["cited"] is True
+    assert "docs" not in data_of(result)

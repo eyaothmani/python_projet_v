@@ -4,8 +4,16 @@ import json
 from src.config import VERSIONS
 
 
+ANSWER_KEYS = ("question", "intent", "versions", "answer", "sources")
+
+
 def json_text(data: dict) -> str:
     return json.dumps(data, ensure_ascii=False)
+
+
+def answer_payload(state: dict) -> dict:
+    """Keep only the JSON-friendly keys of the final graph state (`docs` holds Document objects)."""
+    return {key: state[key] for key in ANSWER_KEYS if key in state}
 
 
 def check_version(version: str, allow_auto: bool = False) -> None:

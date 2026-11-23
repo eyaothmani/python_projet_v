@@ -16,7 +16,9 @@ def fake_retrieve(query: str, version: str, k: int = 5) -> list[Document]:
 
 
 def fake_ask(question: str, version: str = "auto", intent=None, versions=None) -> dict:
-    return {"versions": versions or [version], "answer": f"{intent} answer",
+    """Same shape as the real final state, including the Document objects in `docs`."""
+    return {"question": question, "intent": intent, "versions": versions or [version],
+            "docs": fake_retrieve(question, "3.12", k=1), "answer": f"{intent} answer",
             "sources": [{"label": "[3.12 | whatsnew | distutils]", "url": "u", "cited": True, "version": "3.12"}]}
 
 

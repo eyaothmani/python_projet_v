@@ -1,7 +1,7 @@
 """MCP tools for searching and asking questions about Python documentation."""
 from mcp.server.fastmcp import FastMCP
 
-from src.mcp_server.formatting import check_version, format_passage, json_text
+from src.mcp_server.formatting import answer_payload, check_version, format_passage, json_text
 
 mcp = FastMCP("Python Documentation Assistant")
 
@@ -33,14 +33,14 @@ def compare_versions(topic: str, version_a: str = "3.11", version_b: str = "3.12
     versions = [version_a, version_b]
     for version in versions:
         check_version(version)
-    return json_text(ask(topic, intent="compare", versions=versions))
+    return json_text(answer_payload(ask(topic, intent="compare", versions=versions)))
 
 
 @mcp.tool()
 def find_troubleshooting_steps(error_or_problem: str, version: str = "auto") -> str:
     """Find troubleshooting guidance for a Python error or problem."""
     check_version(version, allow_auto=True)
-    return json_text(ask(error_or_problem, version=version, intent="troubleshoot"))
+    return json_text(answer_payload(ask(error_or_problem, version=version, intent="troubleshoot")))
 
 
 if __name__ == "__main__":
