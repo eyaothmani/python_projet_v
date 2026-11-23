@@ -5,6 +5,7 @@ from typing import Callable
 from langgraph.graph.state import CompiledStateGraph
 
 from src.graph.state import AssistantState
+from src.graph.versions import version_notice
 from src.graph.workflow import get_graph
 from src.validation import check_question
 
@@ -23,7 +24,13 @@ def initial_state(question: str, version: str, intent: str | None, versions: lis
 def ask(question: str, version: str = "auto", intent: str | None = None, versions: list[str] | None = None,
         graph: CompiledStateGraph | None = None) -> AssistantState:
     """Run the pipeline and return the final state."""
-    return (graph or get_graph()).invoke(initial_state(question, version, intent, versions))
+    return with_notice((graph or get_graph()).invoke(initial_state(question, version, intent, versions)))
+
+
+def with_notice(state: AssistantState) -> AssistantState:
+    """Add `notice` to the final state when the question names a version that was not searched."""
+    notice = version_notice(state)
+    return {**state, "notice": notice} if notice else state
 
 
 def run_with_trace(question: str, version: str = "auto", intent: str | None = None,
@@ -45,4 +52,4 @@ def run_with_trace(question: str, version: str = "auto", intent: str | None = No
             last = now
             if on_step:
                 on_step(trace)
-    return state, trace
+    return with_notice(state), trace

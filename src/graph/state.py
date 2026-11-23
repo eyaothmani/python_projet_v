@@ -15,3 +15,5 @@ class AssistantState(TypedDict, total=False):
     attempts: int  # number of generations (2 when check_answer asked for a corrected answer)
     feedback: str  # why check_answer rejected the last answer ("" when it is accepted)
     unresolved: str  # rule the final answer still breaks once the retry is used up ("" when none)
+    notice: str  # the question names a version that was not searched (shown with the answer)
+    unsupported: list[str]  # versions named in the question that are not indexed (the graph refuses)

@@ -5,7 +5,11 @@ from html import escape
 def step_summary(node: str, update: dict) -> str:
     """One short result per node, as shown in the trace."""
     if node == "detect_version":
+        if update.get("unsupported"):
+            return f'{", ".join(update["unsupported"])} not indexed'
         return ", ".join(update.get("versions", [])) or "given"
+    if node == "refuse_version":
+        return "refused"
     if node == "classify_intent":
         return update.get("intent", "given")
     if node in ("retrieve", "retrieve_both"):

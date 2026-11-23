@@ -20,8 +20,10 @@ python -m scripts.run_eval                               # retrieval benchmark, 
 
 Other entry points: `python -m scripts.ask "question" --version 3.12` (command line),
 `python -m scripts.demo_mcp_client` (MCP server + its 3 tools; `--search-only` needs no LLM),
-`python -m scripts.run_eval --generation --name groq` (generation benchmark), `python -m pytest` (52 tests).
-Requires Python 3.10 or later (tested with 3.13).
+`python -m scripts.run_eval --generation --name groq` (generation benchmark), `python -m pytest` (66 tests).
+Requires Python 3.10 or later: tested locally with Python 3.13 (torch 2.15, chromadb 1.5.9,
+langgraph 1.2.24, mcp 1.30, streamlit 1.67, sentence-transformers 6.3); GitHub Actions runs the tests on
+Python 3.10 and 3.12 (`.github/workflows/tests.yml`).
 
 ### LLM configuration
 
@@ -80,6 +82,8 @@ retrieved one), so a detail cut at a chunk boundary is not lost (`retrieve_with_
 10 comparison, 10 troubleshooting and 4 out-of-scope (must be refused). Each has its version, the section(s)
 that answer it and keywords a correct answer should contain. `scripts/run_eval.py` refuses to run if an
 expected section does not exist or if a keyword does not appear in its expected section.
+The first version of the set was not kept in the repository; the current one was rebuilt with the same
+types and sizes, and every number below marked *current set* comes from it.
 
 ### Metrics
 
@@ -88,27 +92,38 @@ expected section does not exist or if a keyword does not appear in its expected 
   expected section, keyword coverage, false refusals, correct refusals on out-of-scope questions,
   citations of the wrong version.
 
-### Retrieval results (56 answerable questions, real run)
+### Retrieval results (current set, 56 answerable questions)
+
+`python -m scripts.run_eval` (no LLM, about 1 minute on CPU); per type in `eval/results/retrieval.md`.
 
 | mode | Recall@1 | Recall@3 | Recall@5 | MRR | wrong-version chunks |
 |---|---|---|---|---|---|
-| vector (baseline) | **0.679** | 0.893 | 0.929 | **0.789** | 0 |
-| hybrid, BM25 in memory (`rank-bm25`, previous version) | 0.696 | 0.875 | 0.982 | 0.808 | 0 |
-| **hybrid, BM25 in SQLite FTS5 (current)** | 0.625 | **0.893** | **1.000** | 0.778 | 0 |
+| vector (baseline) | **0.661** | 0.875 | 0.911 | **0.774** | 0 |
+| **hybrid: vector + BM25 in SQLite FTS5 (current)** | 0.589 | **0.893** | **0.982** | 0.751 | 0 |
 
-With FTS5 the right section is in the top 5 for **all 56 questions** (every type reaches Recall@5 = 1.0),
-which is what matters since the LLM receives the top 5 sections; the first position is a bit less often
-right (Recall@1 0.625). Removing English stop words from the query was tried and was worse (MRR 0.757).
-Also tried and **rejected**: a cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`) on the hybrid top 20 —
-MRR 0.732 and 4.6 s per question on CPU; it is trained on web search, not on documentation.
+With hybrid search the right section is in the top 5 for **55 of the 56 questions**, which is what matters
+since the LLM receives the top 5 sections (vector search misses 5). The miss is a troubleshooting question
+(`argparse error: unrecognized arguments`): the expected section (partial parsing) does not contain the
+error message. The first position is less often right with hybrid search (Recall@1 0.589). Not one of the
+retrieved chunks comes from the other version.
+
+Earlier experiments, on the first version of the set: removing English stop words from the query was worse
+(MRR 0.757 against 0.778); a cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`) on the hybrid top 20 was
+**rejected** (MRR 0.732 and 4.6 s per question on CPU; it is trained on web search, not on documentation).
 
 ### Intent routing (56 answerable questions)
 
-| method | accuracy |
-|---|---|
-| keyword rules (fallback) | 0.768 |
-| nearest example on embeddings (rejected: captures the topic, not the intent) | 0.607 |
-| **LLM router** (Groq `gpt-oss-120b`, one short call, current) | **0.839** |
+| method | first set | current set |
+|---|---|---|
+| keyword rules (fallback) | 0.768 | 0.857 |
+| nearest example on embeddings (rejected: captures the topic, not the intent) | 0.607 | - |
+| **LLM router** (Groq `gpt-oss-120b`, one short call, current) | **0.839** | `--generation` run |
+
+The keyword accuracy is printed by `python -m scripts.run_eval`; the LLM router accuracy is the
+`intent_ok` column of a generation run.
+
+The two generation tables below were measured on the **first version of the set** (same types and sizes).
+To measure the current set: `python -m scripts.run_eval --generation --name groq` (needs the LLM key).
 
 ### Generation results (baseline: vector retrieval, Groq `openai/gpt-oss-120b`, 60 questions)
 
@@ -137,7 +152,8 @@ second try — the 4 out-of-scope questions, refused although passages were retr
 again each time, which is the expected behaviour. About 40 s per question (Gemma writes its reasoning first).
 The same benchmark with Groq on the final pipeline: `python -m scripts.run_eval --generation --name groq`.
 
-Files: `eval/results/baseline_vector/` (baseline) and `eval/results/` (current configuration).
+Files: `eval/results/retrieval.md` and `retrieval_<mode>.csv` (one row per question), and for a generation
+run `eval/results/<name>/generation.md`, `.csv` and `.jsonl` (the rows already done, used by `--resume`).
 The free Groq tier allows ~200k tokens per day (about 60 questions); `--resume` continues a stopped run.
 
 ### Limitations
@@ -157,6 +173,7 @@ The free Groq tier allows ~200k tokens per day (about 60 questions); `--resume` 
 ```mermaid
 graph LR
   START --> detect_version --> classify_intent
+  detect_version -- version not indexed --> refuse_version --> END
   classify_intent -- search / troubleshoot --> retrieve --> generate_answer
   classify_intent -- compare --> retrieve_both --> generate_answer
   generate_answer --> check_answer
@@ -165,6 +182,10 @@ graph LR
 ```
 
 - `detect_version`: version chosen by the user, else versions written in the question, else the latest.
+  A question that only names a version that is not indexed ("What is new in Python 3.13?") goes to
+  `refuse_version`, which says so without retrieval or LLM call. When the question names a version that
+  was not searched (3.11 selected but "3.12" in the question), the result has a `notice`, shown as a
+  warning in the page and returned by the MCP tools.
 - `classify_intent`: **LLM router** (one short call, the question only) → `search`, `compare` or
   `troubleshoot`; keyword rules decide if the call fails. Two versions in the question always mean `compare`.
 - `retrieve` / `retrieve_both`: hybrid, version-filtered search with neighbouring chunks.
@@ -201,7 +222,8 @@ The server can also be added to any MCP client (e.g. Claude Desktop) with the co
 `app/` (Streamlit), in the style of an enterprise knowledge workspace:
 
 - **Ask** mode with a version selector (`auto`, `3.11`, `3.12`) and **Compare** mode (both versions);
-- the cited answer with the detected version(s) and intent;
+- the cited answer with the detected version(s) and intent, and a warning when the question names a
+  version that was not searched;
 - a **source map**: retrieved sections grouped by type (library / tutorial / whatsnew), each marked
   *cited in the answer* or *retrieved only*, with an **Inspect** button;
 - an **inspector**: metadata, score, excerpt and link of the selected source, the four checks of
@@ -218,20 +240,22 @@ Every source file is short and has one job.
 
 ```
 src/config.py                  paths, versions, page subset, chunking and embedding settings
+src/validation.py              question checks (empty, longer than 2,000 characters)
 src/llm.py                     chat model from .env (OpenAI-compatible or Bedrock)
 src/ingestion/                 archive.py, download.py (subset), headings.py, section.py, parse.py,
                                sections_io.py, chunk.py, store.py (Chroma), index.py (updates),
                                keyword_index.py (SQLite FTS5)
 src/retrieval/                 vector.py, fusion.py (RRF), retriever.py (vector / hybrid), context.py (neighbours)
-src/graph/                     state.py, routing.py, intent.py, prompts.py, answering.py (check_answer),
+src/graph/                     state.py, versions.py, routing.py, intent.py, prompts.py, answering.py (check_answer),
                                citations.py, sources.py, workflow.py (graph), runner.py (ask, trace)
 src/evaluation/                metrics.py, questions.py, retrieval_eval.py, generation_eval.py,
                                generation_run.py, report.py
 src/mcp_server/                server.py (3 tools), formatting.py
-app/                           streamlit_app.py, pipeline.py, views/, components/, styles/
+app/                           streamlit_app.py, pipeline.py, errors.py, views/, components/, styles/
 scripts/                       ingest.py, ask.py, run_eval.py, demo_mcp_client.py
-tests/                         one file per topic + shared fakes (52 tests)
+tests/                         one file per topic + shared fakes (66 tests)
 eval/                          60 evaluation questions and results (CSV + Markdown)
-docs/, report/                 documentation, presentation, LaTeX report
+docs/, report/                 documentation (ARCHITECTURE.md), presentation, LaTeX report
+.github/workflows/             tests on every push (GitHub Actions)
 data/, chroma_db/              generated data and indexes (not committed)
 ```

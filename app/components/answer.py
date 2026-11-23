@@ -14,7 +14,7 @@ def answer_header(state: dict) -> str:
         corrected = ""
     return f"""
 <div class="section-row"><span class="label mono">ANSWER</span>
-  <span class="chips">{versions}<span class="chip mono">intent: {escape(state["intent"])}</span>{corrected}</span></div>"""
+  <span class="chips">{versions}<span class="chip mono">intent: {escape(state.get("intent", "-"))}</span>{corrected}</span></div>"""
 
 
 def map_header(state: dict) -> str:
@@ -22,13 +22,13 @@ def map_header(state: dict) -> str:
     cited = sum(s["cited"] for s in sources)
     return f"""
 <div class="map-title">Source map</div>
-<div class="muted small">{len(sources)} sections retrieved · {cited} cited in the answer · searched in {" and ".join(state["versions"])}</div>
+<div class="muted small">{len(sources)} sections retrieved · {cited} cited in the answer · searched in {" and ".join(state["versions"]) or "no version"}</div>
 <div class="query-row"><span class="q mono">Q</span><span class="qtext">{escape(state["question"])}</span>
   <span class="ok small">&#10003; one version per search</span></div>"""
 
 
 def column_header(name: str, count: int) -> str:
-    return f'<div class="col-head mono small"><span>&#128193; {name}</span><span class="muted">{count:02d}</span></div>'
+    return f'<div class="col-head mono small"><span>&#128193; {escape(name)}</span><span class="muted">{count:02d}</span></div>'
 
 
 def empty_column() -> str:

@@ -19,3 +19,6 @@ INTENT_RULES = {
 RETRY_RULE = "- Your previous answer was rejected because {feedback}. Write a corrected answer that follows every rule."
 
 NO_ANSWER = "I don't know based on the Python {versions} documentation."
+
+UNSUPPORTED_ANSWER = ("I don't know: Python {asked} is not covered. This assistant only answers from the "
+                      "Python {versions} documentation; ask again about one of these versions.")

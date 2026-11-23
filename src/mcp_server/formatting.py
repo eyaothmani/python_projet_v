@@ -4,7 +4,7 @@ import json
 from src.config import VERSIONS
 
 
-ANSWER_KEYS = ("question", "intent", "versions", "answer", "sources", "unresolved")
+ANSWER_KEYS = ("question", "intent", "versions", "answer", "sources", "unresolved", "notice")
 MAX_K = 20  # largest number of passages a client may ask for
 
 

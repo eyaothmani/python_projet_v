@@ -1,0 +1,28 @@
+# Runs the test suite on every push and pull request. The tests use fakes: no LLM key, no index and no
+# embedding model are needed, so the job only installs the dependencies (CPU build of torch).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install the dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Run the tests
+        env:
+          HF_HUB_OFFLINE: "1"  # a test that tried to download the embedding model would fail
+        run: python -m pytest -q

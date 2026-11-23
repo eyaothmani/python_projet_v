@@ -2,8 +2,9 @@
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
 from src.graph.intent import LLMIntentRouter, keyword_intent
-from src.graph.routing import classify_intent, detect_version, mentioned_versions
+from src.graph.routing import classify_intent
 from src.graph.runner import ask
+from src.graph.versions import detect_version, mentioned_versions
 from tests.fakes_graph import BrokenLLM, fake_retrieve, make_graph
 
 

@@ -9,6 +9,8 @@ CORRECTED = ('<div class="verdict warn"><b>Corrected once by check_answer</b><br
              '<span class="small">The first answer was rejected; this is the second attempt.</span></div>')
 REFUSED = ('<div class="verdict info"><b>Refused: nothing relevant in the documentation</b><br>'
            '<span class="small">The assistant does not invent an answer.</span></div>')
+NOT_INDEXED = ('<div class="verdict info"><b>Refused: version not indexed</b><br>'
+               '<span class="small">The question is about a Python version this assistant has no documentation for.</span></div>')
 NOT_VERIFIED = ('<div class="verdict warn"><b>Not verified by check_answer</b><br>'
                 '<span class="small">After 2 attempts the answer still breaks a rule: {reason}.</span></div>')
 
@@ -30,7 +32,9 @@ def checks(state: dict) -> list[tuple[str, str, bool]]:
 def check_panel(state: dict) -> str:
     rows = "".join(f"""<div class="check"><span class="{'ok' if ok else 'bad'}">{'&#10003;' if ok else '&#10007;'}</span>
       <span>{name}</span><span class="mono small muted">{escape(value)}</span></div>""" for name, value, ok in checks(state))
-    if state.get("unresolved"):
+    if state.get("unsupported"):
+        box = NOT_INDEXED
+    elif state.get("unresolved"):
         box = NOT_VERIFIED.format(reason=escape(state["unresolved"]))
     elif state.get("attempts", 1) > 1:
         box = CORRECTED

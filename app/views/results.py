@@ -20,6 +20,8 @@ def show_sources_column(name: str, sources: list[dict], first_position: int) -> 
 
 def show_results(state: dict, trace: list[dict]) -> None:
     st.markdown(ui.answer_header(state), unsafe_allow_html=True)
+    if state.get("notice"):  # the question names a version that was not searched
+        st.warning(state["notice"])
     with st.container(key="answer_box"):
         st.markdown(state["answer"])
     st.markdown(ui.map_header(state), unsafe_allow_html=True)

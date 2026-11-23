@@ -1,0 +1,801 @@
+[
+ {
+  "id": "L01",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I read a JSON file into a Python object?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/json#basic-usage",
+   "3.12/library/json#json-json-encoder-and-decoder"
+  ],
+  "keywords": [
+   "json.load"
+  ]
+ },
+ {
+  "id": "L02",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I pretty-print JSON with indentation?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/json#basic-usage",
+   "3.11/library/json#json-json-encoder-and-decoder"
+  ],
+  "keywords": [
+   "indent"
+  ]
+ },
+ {
+  "id": "L03",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I create a directory and its missing parents with pathlib?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/pathlib#concrete-paths-creating-files-and-directories"
+  ],
+  "keywords": [
+   "parents",
+   "exist_ok"
+  ]
+ },
+ {
+  "id": "L04",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I find all .py files in a directory tree with pathlib?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/pathlib#concrete-paths-methods"
+  ],
+  "keywords": [
+   "rglob"
+  ]
+ },
+ {
+  "id": "L05",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I run a command and capture its output?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/subprocess#using-the-subprocess-module"
+  ],
+  "keywords": [
+   "capture_output"
+  ]
+ },
+ {
+  "id": "L06",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I make subprocess.run raise an exception when the command fails?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/subprocess#using-the-subprocess-module",
+   "3.11/library/subprocess#older-high-level-api"
+  ],
+  "keywords": [
+   "check",
+   "CalledProcessError"
+  ]
+ },
+ {
+  "id": "L07",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I count how many times each item appears in a list?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/collections#counter-objects"
+  ],
+  "keywords": [
+   "Counter"
+  ]
+ },
+ {
+  "id": "L08",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I create a dictionary that gives a default value for missing keys?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/collections#defaultdict-objects",
+   "3.11/library/collections#defaultdict-objects-defaultdict-examples"
+  ],
+  "keywords": [
+   "defaultdict"
+  ]
+ },
+ {
+  "id": "L09",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I create a tuple subclass with named fields?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/collections#namedtuple-factory-function-for-tuples-with-named-fields"
+  ],
+  "keywords": [
+   "namedtuple"
+  ]
+ },
+ {
+  "id": "L10",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I add a command-line option with a default value in argparse?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/argparse#the-add-argument-method-default"
+  ],
+  "keywords": [
+   "add_argument",
+   "default"
+  ]
+ },
+ {
+  "id": "L11",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I configure logging to write messages to a file?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/logging#module-level-functions"
+  ],
+  "keywords": [
+   "basicConfig",
+   "filename"
+  ]
+ },
+ {
+  "id": "L12",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I parse a date string into a datetime object?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/datetime#strftime-and-strptime-behavior",
+   "3.11/library/datetime#datetime-objects"
+  ],
+  "keywords": [
+   "strptime"
+  ]
+ },
+ {
+  "id": "L13",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I get the current date and time in a given time zone?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/datetime#datetime-objects",
+   "3.12/library/datetime#timezone-objects"
+  ],
+  "keywords": [
+   "now",
+   "tz"
+  ]
+ },
+ {
+  "id": "L14",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I find all matches of a regular expression in a string?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/re#module-contents-functions",
+   "3.11/library/re#regular-expression-examples-finding-all-adverbs"
+  ],
+  "keywords": [
+   "findall"
+  ]
+ },
+ {
+  "id": "L15",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I use named groups in a regular expression?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/re#regular-expression-syntax",
+   "3.12/library/re#match-objects"
+  ],
+  "keywords": [
+   "(?P<"
+  ]
+ },
+ {
+  "id": "L16",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I run several awaitables concurrently and collect their results?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/asyncio-task#running-tasks-concurrently"
+  ],
+  "keywords": [
+   "gather"
+  ]
+ },
+ {
+  "id": "L17",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I run an async main function from normal code?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/asyncio-runner#running-an-asyncio-program"
+  ],
+  "keywords": [
+   "asyncio.run"
+  ]
+ },
+ {
+  "id": "L18",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I read an environment variable with a default value?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/os#process-parameters"
+  ],
+  "keywords": [
+   "getenv"
+  ]
+ },
+ {
+  "id": "L19",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I get the cartesian product of two lists?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/itertools#itertool-functions"
+  ],
+  "keywords": [
+   "product"
+  ]
+ },
+ {
+  "id": "L20",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I write a list comprehension?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/tutorial/datastructures#5-1-more-on-lists-5-1-3-list-comprehensions"
+  ],
+  "keywords": [
+   "comprehension"
+  ]
+ },
+ {
+  "id": "L21",
+  "type": "lookup",
+  "version": "3.12",
+  "question": "How do I handle an exception with try and except?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/tutorial/errors#8-3-handling-exceptions"
+  ],
+  "keywords": [
+   "try",
+   "except"
+  ]
+ },
+ {
+  "id": "L22",
+  "type": "lookup",
+  "version": "3.11",
+  "question": "How do I give a function argument a default value?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/tutorial/controlflow#4-8-more-on-defining-functions-4-8-1-default-argument-values"
+  ],
+  "keywords": [
+   "default"
+  ]
+ },
+ {
+  "id": "V01",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "How do I split an iterable into batches of n items?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/itertools#itertool-functions"
+  ],
+  "keywords": [
+   "batched"
+  ]
+ },
+ {
+  "id": "V02",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I use asyncio.TaskGroup to run tasks?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/asyncio-task#task-groups"
+  ],
+  "keywords": [
+   "TaskGroup",
+   "create_task"
+  ]
+ },
+ {
+  "id": "V03",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I put a timeout on a block of asyncio code?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/asyncio-task#timeouts"
+  ],
+  "keywords": [
+   "asyncio.timeout"
+  ]
+ },
+ {
+  "id": "V04",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "How do I declare a generic class with the new type parameter syntax?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-pep-695-type-parameter-syntax"
+  ],
+  "keywords": [
+   "[T]"
+  ]
+ },
+ {
+  "id": "V05",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "How do I define a type alias with the type statement?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/typing#type-aliases"
+  ],
+  "keywords": [
+   "type",
+   "statement"
+  ]
+ },
+ {
+  "id": "V06",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "How do I mark a method as overriding a base class method for type checkers?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/typing#module-contents-functions-and-decorators"
+  ],
+  "keywords": [
+   "@override"
+  ]
+ },
+ {
+  "id": "V07",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I annotate a method that returns an instance of its own class?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/typing#module-contents-special-typing-primitives-special-types"
+  ],
+  "keywords": [
+   "Self"
+  ]
+ },
+ {
+  "id": "V08",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I handle several exceptions raised together?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/tutorial/errors#8-9-raising-and-handling-multiple-unrelated-exceptions"
+  ],
+  "keywords": [
+   "except*",
+   "ExceptionGroup"
+  ]
+ },
+ {
+  "id": "V09",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "How do I walk a directory tree with pathlib?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/library/pathlib#concrete-paths-reading-directories"
+  ],
+  "keywords": [
+   "walk"
+  ]
+ },
+ {
+  "id": "V10",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I add a note to an exception?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/tutorial/errors#8-10-enriching-exceptions-with-notes"
+  ],
+  "keywords": [
+   "add_note"
+  ]
+ },
+ {
+  "id": "V11",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "Can I reuse the same quotes inside an f-string expression?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-pep-701-syntactic-formalization-of-f-strings"
+  ],
+  "keywords": [
+   "quote"
+  ]
+ },
+ {
+  "id": "V12",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I parse a TOML file?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/whatsnew/3.11#new-modules"
+  ],
+  "keywords": [
+   "tomllib"
+  ]
+ },
+ {
+  "id": "V13",
+  "type": "version_specific",
+  "version": "3.12",
+  "question": "How do I type **kwargs precisely with a TypedDict?",
+  "intent": "search",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-related-to-type-hints-pep-692-using-typeddict-for-more-precise-kwargs-typing"
+  ],
+  "keywords": [
+   "Unpack",
+   "TypedDict"
+  ]
+ },
+ {
+  "id": "V14",
+  "type": "version_specific",
+  "version": "3.11",
+  "question": "How do I mark a TypedDict key as not required?",
+  "intent": "search",
+  "expected_sections": [
+   "3.11/library/typing#module-contents-special-typing-primitives-other-special-directives",
+   "3.11/library/typing#module-contents-special-typing-primitives-special-forms"
+  ],
+  "keywords": [
+   "NotRequired"
+  ]
+ },
+ {
+  "id": "C01",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What changed in f-strings between Python 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-pep-701-syntactic-formalization-of-f-strings"
+  ],
+  "keywords": [
+   "quote",
+   "backslash"
+  ]
+ },
+ {
+  "id": "C02",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What is new for generic type syntax in Python 3.12 compared to 3.11?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-pep-695-type-parameter-syntax"
+  ],
+  "keywords": [
+   "[T]"
+  ]
+ },
+ {
+  "id": "C03",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What happened to distutils between 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#removed-distutils",
+   "3.12/whatsnew/3.12#summary-release-highlights"
+  ],
+  "keywords": [
+   "distutils",
+   "setuptools"
+  ]
+ },
+ {
+  "id": "C04",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What changed in asyncio performance between Python 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#improved-modules-asyncio"
+  ],
+  "keywords": [
+   "eager",
+   "faster"
+  ]
+ },
+ {
+  "id": "C05",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "How are comprehensions executed differently in 3.12 than in 3.11?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-pep-709-comprehension-inlining"
+  ],
+  "keywords": [
+   "inlined"
+  ]
+ },
+ {
+  "id": "C06",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What is new in pathlib in Python 3.12 compared to 3.11?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#improved-modules-pathlib"
+  ],
+  "keywords": [
+   "walk"
+  ]
+ },
+ {
+  "id": "C07",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "How did error messages improve between 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-improved-error-messages"
+  ],
+  "keywords": [
+   "NameError"
+  ]
+ },
+ {
+  "id": "C08",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What changed for the GIL of subinterpreters between 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#new-features-pep-684-a-per-interpreter-gil"
+  ],
+  "keywords": [
+   "per-interpreter",
+   "GIL"
+  ]
+ },
+ {
+  "id": "C09",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What changed in itertools between 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#improved-modules-itertools"
+  ],
+  "keywords": [
+   "batched"
+  ]
+ },
+ {
+  "id": "C10",
+  "type": "comparison",
+  "version": "3.12",
+  "question": "What changed for invalid escape sequences between Python 3.11 and 3.12?",
+  "intent": "compare",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#other-language-changes"
+  ],
+  "keywords": [
+   "SyntaxWarning"
+  ]
+ },
+ {
+  "id": "T01",
+  "type": "troubleshooting",
+  "version": "3.12",
+  "question": "ModuleNotFoundError: No module named 'distutils'",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#removed-distutils",
+   "3.12/whatsnew/3.12#removed-ensurepip"
+  ],
+  "keywords": [
+   "setuptools"
+  ]
+ },
+ {
+  "id": "T02",
+  "type": "troubleshooting",
+  "version": "3.12",
+  "question": "I get SyntaxWarning: invalid escape sequence '\\d' in a regex string",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.12/whatsnew/3.12#other-language-changes",
+   "3.12/library/re#regular-expression-examples-raw-string-notation"
+  ],
+  "keywords": [
+   "SyntaxWarning",
+   "raw"
+  ]
+ },
+ {
+  "id": "T03",
+  "type": "troubleshooting",
+  "version": "3.11",
+  "question": "TypeError: Object of type datetime is not JSON serializable",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.11/library/json#encoders-and-decoders",
+   "3.11/library/json#basic-usage"
+  ],
+  "keywords": [
+   "default"
+  ]
+ },
+ {
+  "id": "T04",
+  "type": "troubleshooting",
+  "version": "3.12",
+  "question": "json.decoder.JSONDecodeError: Expecting value",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.12/library/json#exceptions"
+  ],
+  "keywords": [
+   "JSONDecodeError"
+  ]
+ },
+ {
+  "id": "T05",
+  "type": "troubleshooting",
+  "version": "3.11",
+  "question": "subprocess.CalledProcessError: Command returned non-zero exit status 1",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.11/library/subprocess#using-the-subprocess-module",
+   "3.11/library/subprocess#older-high-level-api",
+   "3.11/library/subprocess#using-the-subprocess-module-exceptions"
+  ],
+  "keywords": [
+   "CalledProcessError",
+   "returncode"
+  ]
+ },
+ {
+  "id": "T06",
+  "type": "troubleshooting",
+  "version": "3.12",
+  "question": "FileExistsError when I create a directory that already exists",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.12/library/pathlib#concrete-paths-creating-files-and-directories"
+  ],
+  "keywords": [
+   "exist_ok"
+  ]
+ },
+ {
+  "id": "T07",
+  "type": "troubleshooting",
+  "version": "3.11",
+  "question": "My coroutine never runs when I call it, nothing happens",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.11/library/asyncio-task#coroutines",
+   "3.11/library/asyncio-task#awaitables"
+  ],
+  "keywords": [
+   "await"
+  ]
+ },
+ {
+  "id": "T08",
+  "type": "troubleshooting",
+  "version": "3.12",
+  "question": "My logging.info() messages are not printed",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.12/library/logging#logging-levels",
+   "3.12/library/logging#logger-objects",
+   "3.12/library/logging#module-level-functions"
+  ],
+  "keywords": [
+   "WARNING",
+   "level"
+  ]
+ },
+ {
+  "id": "T09",
+  "type": "troubleshooting",
+  "version": "3.11",
+  "question": "argparse error: unrecognized arguments",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.11/library/argparse#other-utilities-partial-parsing"
+  ],
+  "keywords": [
+   "parse_known_args"
+  ]
+ },
+ {
+  "id": "T10",
+  "type": "troubleshooting",
+  "version": "3.12",
+  "question": "re.error: unbalanced parenthesis when my pattern contains a literal '('",
+  "intent": "troubleshoot",
+  "expected_sections": [
+   "3.12/library/re#module-contents-functions"
+  ],
+  "keywords": [
+   "escape"
+  ]
+ },
+ {
+  "id": "O01",
+  "type": "out_of_scope",
+  "version": "3.12",
+  "question": "How do I train a neural network with TensorFlow?",
+  "intent": null,
+  "expected_sections": [],
+  "keywords": []
+ },
+ {
+  "id": "O02",
+  "type": "out_of_scope",
+  "version": "3.12",
+  "question": "How do I define a model with the Django ORM?",
+  "intent": null,
+  "expected_sections": [],
+  "keywords": []
+ },
+ {
+  "id": "O03",
+  "type": "out_of_scope",
+  "version": "3.11",
+  "question": "What is the weather in Tunis today?",
+  "intent": null,
+  "expected_sections": [],
+  "keywords": []
+ },
+ {
+  "id": "O04",
+  "type": "out_of_scope",
+  "version": "3.11",
+  "question": "How do I draw a bar chart with matplotlib?",
+  "intent": null,
+  "expected_sections": [],
+  "keywords": []
+ }
+]

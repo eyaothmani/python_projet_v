@@ -19,8 +19,10 @@ def main() -> None:
     args = parser.parse_args()
 
     result = ask(args.question, version=args.version, intent=args.intent)
-    print(f"Version(s): {', '.join(result['versions'])} | intent: {result['intent']} "
+    print(f"Version(s): {', '.join(result['versions']) or 'none'} | intent: {result.get('intent', '-')} "
           f"| attempts: {result.get('attempts', 1)}\n")
+    if result.get("notice"):
+        print(f"Note: {result['notice']}\n")
     print(result["answer"])
     print("\nSources:")
     for source in result["sources"]:

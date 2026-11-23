@@ -1,5 +1,4 @@
-"""Graph nodes before generation: choose the version(s), classify the intent, retrieve passages."""
-import re
+"""Graph nodes between the version and the generation: classify the intent, retrieve passages."""
 from typing import Callable
 
 from langchain_core.documents import Document
@@ -9,21 +8,6 @@ from src.graph.state import AssistantState
 
 RetrieveFn = Callable[[str, str, int], list[Document]]
 IntentFn = Callable[[str], str]
-
-
-def mentioned_versions(question: str) -> list[str]:
-    """Versions written in the question, e.g. "in 3.12" -> ["3.12"]."""
-    return [v for v in VERSIONS if re.search(rf"(?<![\d.]){re.escape(v)}(?![\d])", question)]
-
-
-def detect_version(state: AssistantState) -> AssistantState:
-    """Choose the version(s) to search: explicit choice, else versions named in the question, else latest."""
-    if state.get("versions"):  # already given by the caller (e.g. the compare_versions tool)
-        return {}
-    requested = state.get("requested_version", "auto")
-    if requested in VERSIONS:
-        return {"versions": [requested]}
-    return {"versions": mentioned_versions(state["question"]) or [VERSIONS[-1]]}
 
 
 def classify_intent(state: AssistantState, intent_fn: IntentFn) -> AssistantState:
