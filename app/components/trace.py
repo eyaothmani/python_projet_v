@@ -13,14 +13,16 @@ def step_summary(node: str, update: dict) -> str:
     if node == "generate_answer":
         return f'attempt {update.get("attempts", 1)}'
     if node == "check_answer":
-        return "RETRY" if update.get("feedback") else "PASS"
+        if update.get("feedback"):
+            return "RETRY"
+        return "NOT VERIFIED" if update.get("unresolved") else "PASS"
     return ""
 
 
 def trace_row(step: dict) -> str:
     summary = step_summary(step["node"], step["update"])
     return f"""<div class="trace-row"><span>{escape(step["node"])}</span>
-      <span class="{'bad' if summary == 'RETRY' else 'ok'}">{escape(summary)}</span>
+      <span class="{'bad' if summary in ('RETRY', 'NOT VERIFIED') else 'ok'}">{escape(summary)}</span>
       <span class="muted">{step["seconds"]:.1f} s</span></div>"""
 
 

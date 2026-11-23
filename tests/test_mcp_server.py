@@ -28,6 +28,24 @@ def test_unknown_version_is_an_error(monkeypatch):
     assert "Unsupported version" in result.content[0].text
 
 
+def test_main_loads_the_embedding_model_before_serving(monkeypatch):
+    from src.retrieval import vector
+
+    calls = []
+    monkeypatch.setattr(vector, "get_store", lambda: calls.append("load model"))
+    monkeypatch.setattr(server.mcp, "run", lambda transport: calls.append(f"serve {transport}"))
+    server.main()
+    assert calls == ["load model", "serve stdio"]  # loading torch after stdio starts deadlocks on Windows
+
+
+def test_out_of_range_k_is_an_error(monkeypatch):
+    monkeypatch.setattr(server, "retrieve", fake_retrieve)
+    for k in (0, 10**9):
+        _, result = call("search_documentation", {"query": "q", "version": "3.12", "k": k})
+        assert result.isError
+        assert "k must be between" in result.content[0].text
+
+
 def test_llm_tools_pass_intent_and_versions(monkeypatch):
     monkeypatch.setattr(server, "ask", fake_ask)
     _, result = call("compare_versions", {"topic": "f-strings"})

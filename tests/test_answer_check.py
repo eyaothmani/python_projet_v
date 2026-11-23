@@ -17,6 +17,14 @@ def test_retry_stops_after_the_second_attempt():
     result = ask("Task groups?", version="3.12", graph=make_graph("No citation.", "Still no citation.", CITED))
     assert result["attempts"] == 2
     assert result["answer"] == "Still no citation."
+    assert result["unresolved"] == "no statement cites a source label from the context"  # kept, but flagged
+
+
+def test_accepted_answers_and_second_refusals_are_not_flagged():
+    assert ask("Task groups?", version="3.12", graph=make_graph(CITED))["unresolved"] == ""
+    refusal = "I don't know based on the Python 3.12 documentation."
+    result = ask("Weather in Tunis?", version="3.12", graph=make_graph(refusal, refusal))
+    assert result["attempts"] == 2 and result["unresolved"] == ""
 
 
 def test_refusal_with_retrieved_context_gets_a_second_chance():

@@ -6,7 +6,12 @@ from app.components.common import doc_type, page_name, version_chip
 
 def answer_header(state: dict) -> str:
     versions = "".join(version_chip(v) for v in state["versions"])
-    corrected = '<span class="chip warn mono">corrected once by check_answer</span>' if state.get("attempts", 1) > 1 else ""
+    if state.get("unresolved"):
+        corrected = '<span class="chip warn mono">not verified by check_answer</span>'
+    elif state.get("attempts", 1) > 1:
+        corrected = '<span class="chip warn mono">corrected once by check_answer</span>'
+    else:
+        corrected = ""
     return f"""
 <div class="section-row"><span class="label mono">ANSWER</span>
   <span class="chips">{versions}<span class="chip mono">intent: {escape(state["intent"])}</span>{corrected}</span></div>"""

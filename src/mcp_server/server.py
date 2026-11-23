@@ -1,7 +1,7 @@
 """MCP tools for searching and asking questions about Python documentation."""
 from mcp.server.fastmcp import FastMCP
 
-from src.mcp_server.formatting import answer_payload, check_version, format_passage, json_text
+from src.mcp_server.formatting import answer_payload, check_k, check_version, format_passage, json_text
 
 mcp = FastMCP("Python Documentation Assistant")
 
@@ -23,6 +23,7 @@ def retrieve(query: str, version: str, k: int = 5):
 def search_documentation(query: str, version: str, k: int = 5) -> str:
     """Search indexed Python documentation for a query in one supported version."""
     check_version(version)
+    check_k(k)
     documents = retrieve(query, version, k)
     return json_text({"version": version, "results": [format_passage(d) for d in documents]})
 
@@ -43,5 +44,16 @@ def find_troubleshooting_steps(error_or_problem: str, version: str = "auto") -> 
     return json_text(answer_payload(ask(error_or_problem, version=version, intent="troubleshoot")))
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Load torch and the embedding model, then serve over stdio.
+
+    The order matters: on Windows, loading torch once the stdio transport reads stdin deadlocks
+    (the first tool call never returns)."""
+    from src.retrieval.vector import get_store
+
+    get_store()
     mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

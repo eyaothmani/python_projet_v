@@ -25,22 +25,31 @@ def generate_answer(state: AssistantState, llm: BaseChatModel) -> AssistantState
     return {"answer": answer, "sources": list_sources(state["docs"], answer), "attempts": attempts}
 
 
-def check_answer(state: AssistantState) -> AssistantState:
-    """Validate the answer; a non-empty `feedback` sends it back to generate_answer (once)."""
-    if not state.get("docs") or state["attempts"] >= MAX_ATTEMPTS:
-        return {"feedback": ""}
+def answer_problem(state: AssistantState) -> str:
+    """The rule the answer breaks, as told to the LLM on a retry ("" when it follows them all)."""
     answer = state["answer"]
     wrong_versions = sorted({v for v in cited_versions(answer) if v not in state["versions"]})
     if is_refusal(answer):
-        feedback = ("you said you don't know although documentation passages were retrieved: answer with what "
-                    "they support, and refuse again only if they contain nothing relevant")
-    elif not any(source["cited"] for source in state["sources"]):
-        feedback = "no statement cites a source label from the context"
-    elif wrong_versions:
-        feedback = f"it cites Python {', '.join(wrong_versions)}, which is not the version asked"
-    else:
-        feedback = ""
-    return {"feedback": feedback}
+        return ("you said you don't know although documentation passages were retrieved: answer with what "
+                "they support, and refuse again only if they contain nothing relevant")
+    if not any(source["cited"] for source in state["sources"]):
+        return "no statement cites a source label from the context"
+    if wrong_versions:
+        return f"it cites Python {', '.join(wrong_versions)}, which is not the version asked"
+    return ""
+
+
+def check_answer(state: AssistantState) -> AssistantState:
+    """Validate the answer; a non-empty `feedback` sends it back to generate_answer (once).
+
+    Once the retry is used up the answer is kept, and `unresolved` tells which rule it still breaks
+    (a second refusal is final: the passages may really contain nothing relevant)."""
+    if not state.get("docs"):
+        return {"feedback": "", "unresolved": ""}
+    problem = answer_problem(state)
+    if state["attempts"] < MAX_ATTEMPTS:
+        return {"feedback": problem, "unresolved": ""}
+    return {"feedback": "", "unresolved": "" if is_refusal(state["answer"]) else problem}
 
 
 def route_after_check(state: AssistantState) -> str:

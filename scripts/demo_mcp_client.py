@@ -37,9 +37,8 @@ def print_result(result) -> None:
 
 
 async def run(search_only: bool) -> None:
-    server = StdioServerParameters(
-        command=sys.executable, args=["-m", "src.mcp_server.server"], cwd=str(ROOT_DIR), env=dict(os.environ)
-    )
+    server = StdioServerParameters(command=sys.executable, args=["-m", "src.mcp_server.server"],
+                                   cwd=str(ROOT_DIR), env=dict(os.environ))
     async with stdio_client(server) as (read, write), ClientSession(read, write) as session:
         await session.initialize()
         tools = await session.list_tools()
@@ -51,6 +50,7 @@ async def run(search_only: bool) -> None:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # answers can contain characters (e.g. "♥") the Windows code page lacks
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--search-only", action="store_true", help="only call search_documentation")
     asyncio.run(run(parser.parse_args().search_only))

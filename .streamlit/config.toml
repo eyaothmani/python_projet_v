@@ -1,0 +1,8 @@
+# Read by `python -m streamlit run app/streamlit_app.py` when it is started from the project root.
+# By default Streamlit listens on every network interface: anyone on the same network could use the app
+# (and the LLM quota). The assistant is a local tool, so only this computer can open it.
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

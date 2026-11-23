@@ -171,7 +171,8 @@ graph LR
   `[version | module | section]` after each statement, and an "I don't know" answer when the context is not enough.
 - `check_answer`: rejects an answer with no valid citation, with a citation of a version that was not asked,
   or that refuses although passages were retrieved; the graph then **loops back once** to `generate_answer`
-  with the reason (`attempts` ≤ 2).
+  with the reason (`attempts` ≤ 2). If the second answer still breaks a rule, it is kept but flagged
+  (`unresolved`: shown as NOT VERIFIED in the interface and returned by the MCP tools); a second refusal is final.
 
 Each returned source has a `cited` flag: true when the answer cites it. Detection tolerates shortened
 titles (`[3.12 | whatsnew | PEP 701]`), special Unicode spaces and hyphens, and the inline reasoning
@@ -206,7 +207,8 @@ The server can also be added to any MCP client (e.g. Claude Desktop) with the co
   `check_answer`, and the **pipeline trace**, filled node by node while LangGraph runs (`run_with_trace`).
 
 The embedding model and the graph are loaded once (`st.cache_resource`); errors (missing `.env`,
-API quota) are shown in the page instead of crashing it.
+API quota) are shown in the page instead of crashing it. The server only listens on `localhost`
+(`.streamlit/config.toml`): other computers on the network cannot use the app or its LLM quota.
 
 ## Project structure
 

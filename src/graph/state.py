@@ -14,3 +14,4 @@ class AssistantState(TypedDict, total=False):
     sources: list[dict]  # one entry per retrieved section (version, module, section, url, cited)
     attempts: int  # number of generations (2 when check_answer asked for a corrected answer)
     feedback: str  # why check_answer rejected the last answer ("" when it is accepted)
+    unresolved: str  # rule the final answer still breaks once the retry is used up ("" when none)

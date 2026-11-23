@@ -4,12 +4,14 @@ Usage: python -m scripts.ask "How do I use a TaskGroup?" [--version 3.11|3.12|au
 Needs an LLM configured in .env.
 """
 import argparse
+import sys
 
 from src.config import VERSIONS
 from src.graph.runner import ask
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # answers can contain characters (e.g. "♥") the Windows code page lacks
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("question")
     parser.add_argument("--version", default="auto", choices=VERSIONS + ["auto"])

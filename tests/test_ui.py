@@ -36,3 +36,13 @@ def test_check_panel_reports_a_corrected_answer():
              "attempts": 2, "docs": ["x"]}
     html = check_panel(state)
     assert "Corrected once" in html and "1 cited" in html
+
+
+def test_unverified_answer_is_never_shown_as_passed():
+    state = {"answer": "No citation.", "sources": [{**SOURCE, "cited": False}], "versions": ["3.12"],
+             "attempts": 2, "docs": ["x"], "unresolved": "no statement cites a source label"}
+    html = check_panel(state)
+    assert "Not verified" in html and "accepted by" not in html and "Why the answer was not accepted" in html
+    trace = trace_panel([{"node": "check_answer", "seconds": 0.0, "update": {"feedback": "", "unresolved": "x"}}],
+                        running=False)
+    assert "NOT VERIFIED" in trace and "PASS" not in trace

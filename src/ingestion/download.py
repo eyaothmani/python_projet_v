@@ -18,6 +18,14 @@ def is_wanted(doc_path: str) -> bool:
     return False
 
 
+def safe_target(docs_dir: Path, rel_path: str) -> Path:
+    """Where an archive page is written; refuse names that leave docs_dir (e.g. "tutorial/../../x.txt")."""
+    target = (docs_dir / rel_path).resolve()
+    if not target.is_relative_to(docs_dir.resolve()):
+        raise ValueError(f"Unsafe path in the documentation archive: {rel_path!r}")
+    return target
+
+
 def extract_subset(zip_path: Path, version: str) -> list[Path]:
     """Extract the wanted .txt pages into data/raw/<version>/docs/ and return their paths."""
     docs_dir = RAW_DIR / version / "docs"
@@ -26,12 +34,10 @@ def extract_subset(zip_path: Path, version: str) -> list[Path]:
     extracted = []
     with zipfile.ZipFile(zip_path) as archive:
         for name in archive.namelist():
-            if not name.endswith(".txt"):
+            rel_path = name.partition("/")[2]  # drop the "python-3.x.y-docs-text/" folder
+            if not rel_path.endswith(".txt") or not is_wanted(rel_path.removesuffix(".txt")):
                 continue
-            rel_path = name.split("/", 1)[1]  # drop the "python-3.x.y-docs-text/" folder
-            if not is_wanted(rel_path.removesuffix(".txt")):
-                continue
-            target = docs_dir / rel_path
+            target = safe_target(docs_dir, rel_path)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(archive.read(name))
             extracted.append(target)
