@@ -6,10 +6,12 @@ from langgraph.graph.state import CompiledStateGraph
 
 from src.graph.state import AssistantState
 from src.graph.workflow import get_graph
+from src.validation import check_question
 
 
 def initial_state(question: str, version: str, intent: str | None, versions: list[str] | None) -> AssistantState:
     """Input of the graph. `intent` and `versions` are optional overrides (used by the UI and MCP tools)."""
+    check_question(question)
     state: AssistantState = {"question": question, "requested_version": version}
     if intent:
         state["intent"] = intent

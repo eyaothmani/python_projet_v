@@ -1,10 +1,10 @@
-"""The three checks of check_answer, recomputed on the final answer for display."""
+"""The four checks of check_answer, recomputed on the final answer for display."""
 from html import escape
 
-from src.graph.citations import cited_versions, is_refusal
+from src.graph.citations import cited_versions, has_explanation, is_refusal
 
 ACCEPTED = ('<div class="verdict okbox"><b>Answer accepted by check_answer</b><br>'
-            '<span class="small">All 3 checks satisfied on the first attempt.</span></div>')
+            '<span class="small">All 4 checks satisfied on the first attempt.</span></div>')
 CORRECTED = ('<div class="verdict warn"><b>Corrected once by check_answer</b><br>'
              '<span class="small">The first answer was rejected; this is the second attempt.</span></div>')
 REFUSED = ('<div class="verdict info"><b>Refused: nothing relevant in the documentation</b><br>'
@@ -18,8 +18,9 @@ def checks(state: dict) -> list[tuple[str, str, bool]]:
     answer = state["answer"]
     cited = sum(s["cited"] for s in state["sources"])
     wrong = sorted({v for v in cited_versions(answer) if v not in state["versions"]})
-    refused = is_refusal(answer)
+    refused, explained = is_refusal(answer), has_explanation(answer)
     return [
+        ("Explains, not only labels", "yes" if explained else "labels only", explained or refused),
         ("At least one source cited", f"{cited} cited", cited > 0 or refused),
         ("Only the version asked", "none other" if not wrong else ", ".join(wrong), not wrong),
         ("No refusal despite passages", "refused" if refused else "answered", not refused or not state.get("docs")),

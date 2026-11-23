@@ -13,10 +13,15 @@ from src.retrieval.vector import get_store
 STYLES = Path(__file__).with_name("styles")
 
 
-@st.cache_resource(show_spinner="Loading the embedding model and the LLM...")
-def load_pipeline() -> str | None:
-    """Load the model and the graph once per server; return an error message if the LLM is not configured."""
+@st.cache_resource(show_spinner="Loading the embedding model...")
+def load_store() -> None:
     get_store()
+
+
+def load_pipeline() -> str | None:
+    """Load the model and the graph once per server; return an error message if the LLM is not configured.
+    A failure is not cached (get_graph keeps only a built graph): fix .env, reload the page, it works."""
+    load_store()
     try:
         get_graph()
     except RuntimeError as error:
@@ -24,9 +29,9 @@ def load_pipeline() -> str | None:
     return None
 
 
-@st.cache_data
+@st.cache_data(ttl=30)
 def index_size() -> int:
-    """Number of chunks in the vector index (both versions)."""
+    """Number of chunks in the vector index (both versions), read again every 30 s (e.g. after an ingestion)."""
     return len(get_store().get(include=[])["ids"])
 
 

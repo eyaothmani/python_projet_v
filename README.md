@@ -20,7 +20,8 @@ python -m scripts.run_eval                               # retrieval benchmark, 
 
 Other entry points: `python -m scripts.ask "question" --version 3.12` (command line),
 `python -m scripts.demo_mcp_client` (MCP server + its 3 tools; `--search-only` needs no LLM),
-`python -m scripts.run_eval --generation --name groq` (generation benchmark), `python -m pytest` (41 tests).
+`python -m scripts.run_eval --generation --name groq` (generation benchmark), `python -m pytest` (52 tests).
+Requires Python 3.10 or later (tested with 3.13).
 
 ### LLM configuration
 
@@ -169,8 +170,8 @@ graph LR
 - `retrieve` / `retrieve_both`: hybrid, version-filtered search with neighbouring chunks.
 - `generate_answer`: the prompt allows answers **only from the retrieved context**, requires a citation
   `[version | module | section]` after each statement, and an "I don't know" answer when the context is not enough.
-- `check_answer`: rejects an answer with no valid citation, with a citation of a version that was not asked,
-  or that refuses although passages were retrieved; the graph then **loops back once** to `generate_answer`
+- `check_answer`: rejects an answer with no valid citation, made only of source labels, with a citation of a
+  version that was not asked, or that refuses although passages were retrieved; the graph then **loops back once** to `generate_answer`
   with the reason (`attempts` ≤ 2). If the second answer still breaks a rule, it is kept but flagged
   (`unresolved`: shown as NOT VERIFIED in the interface and returned by the MCP tools); a second refusal is final.
 
@@ -203,11 +204,12 @@ The server can also be added to any MCP client (e.g. Claude Desktop) with the co
 - the cited answer with the detected version(s) and intent;
 - a **source map**: retrieved sections grouped by type (library / tutorial / whatsnew), each marked
   *cited in the answer* or *retrieved only*, with an **Inspect** button;
-- an **inspector**: metadata, score, excerpt and link of the selected source, the three checks of
+- an **inspector**: metadata, score, excerpt and link of the selected source, the four checks of
   `check_answer`, and the **pipeline trace**, filled node by node while LangGraph runs (`run_with_trace`).
 
 The embedding model and the graph are loaded once (`st.cache_resource`); errors (missing `.env`,
-API quota) are shown in the page instead of crashing it. The server only listens on `localhost`
+API quota) are shown in the page as a short message instead of crashing it (provider details go to the
+server log only). Questions longer than 2,000 characters are refused (`MAX_QUESTION_CHARS`, also in the MCP tools). The server only listens on `localhost`
 (`.streamlit/config.toml`): other computers on the network cannot use the app or its LLM quota.
 
 ## Project structure
@@ -225,10 +227,10 @@ src/graph/                     state.py, routing.py, intent.py, prompts.py, answ
                                citations.py, sources.py, workflow.py (graph), runner.py (ask, trace)
 src/evaluation/                metrics.py, questions.py, retrieval_eval.py, generation_eval.py,
                                generation_run.py, report.py
-src/mcp_server/                server.py (3 tools), helpers.py
+src/mcp_server/                server.py (3 tools), formatting.py
 app/                           streamlit_app.py, pipeline.py, views/, components/, styles/
 scripts/                       ingest.py, ask.py, run_eval.py, demo_mcp_client.py
-tests/                         one file per topic + shared fakes (41 tests)
+tests/                         one file per topic + shared fakes (52 tests)
 eval/                          60 evaluation questions and results (CSV + Markdown)
 docs/, report/                 documentation, presentation, LaTeX report
 data/, chroma_db/              generated data and indexes (not committed)

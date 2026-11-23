@@ -5,11 +5,15 @@ from app.components.common import spaced
 
 
 def topbar(chunks: int) -> str:
+    """Index status, read from the vector store (an empty index means the ingestion was not run)."""
+    status = (f'<div class="status mono small"><span class="pulse"></span>INDEX READY · {spaced(chunks)} CHUNKS</div>'
+              if chunks else '<div class="status warn mono small"><span class="pulse"></span>INDEX EMPTY · '
+              'RUN python -m scripts.ingest</div>')
     return f"""
 <div class="topbar">
   <div class="brand"><span class="logo">&lt;/&gt;</span><b>VersionDocs</b><span class="sep"></span>
     <span class="mono small muted">PYTHON DOCUMENTATION · 3.11 / 3.12</span></div>
-  <div class="status mono small"><span class="pulse"></span>INDEX SYNCED · {spaced(chunks)} CHUNKS</div>
+  {status}
 </div>"""
 
 
@@ -35,7 +39,9 @@ def query_hints() -> str:
 
 
 def footer(chunks: int, model: str) -> str:
+    """Shown once the LLM settings are loaded (the page stops before otherwise)."""
+    state = '<span class="dot"></span>Ready' if chunks else '<span class="dot warn"></span>Index empty'
     return f"""
-<div class="footer mono small"><span><span class="dot"></span>All systems operational</span>
+<div class="footer mono small"><span>{state}</span>
   <span class="muted">Index: {spaced(chunks)} chunks · Chroma + SQLite FTS5</span>
-  <span class="muted">LLM: {escape(model)}</span><span class="muted">LangGraph · MCP ready</span></div>"""
+  <span class="muted">LLM: {escape(model)}</span><span class="muted">LangGraph · MCP server over stdio</span></div>"""

@@ -2,6 +2,8 @@
 from app.components.answer import source_card
 from app.components.checks import check_panel
 from app.components.common import group_sources
+from app.components.frame import footer, topbar
+from app.components.inspector import inspector_source
 from app.components.trace import trace_panel
 
 SOURCE = {"label": "[3.12 | asyncio | Task Groups]", "version": "3.12", "module": "asyncio",
@@ -46,3 +48,10 @@ def test_unverified_answer_is_never_shown_as_passed():
     trace = trace_panel([{"node": "check_answer", "seconds": 0.0, "update": {"feedback": "", "unresolved": "x"}}],
                         running=False)
     assert "NOT VERIFIED" in trace and "PASS" not in trace
+
+
+def test_status_labels_follow_the_real_index():
+    assert "INDEX EMPTY" in topbar(0) and "READY" not in topbar(0)
+    assert "INDEX READY · 2 424 CHUNKS" in topbar(2424)
+    assert "Index empty" in footer(0, "m") and "operational" not in footer(2424, "m")
+    assert "200 OK" not in inspector_source(SOURCE, "Title\n\nText", 0.03)

@@ -4,6 +4,8 @@ import unicodedata
 
 CITATION = re.compile(r"\[(\d+\.\d+) \| ([^|\]]+?) \| ([^\]]+?)\]")
 REASONING_BLOCK = re.compile(r"<(thought|think)>.*?</\1>", re.DOTALL)
+WORD = re.compile(r"[A-Za-z]{2,}")
+MIN_EXPLANATION_WORDS = 2  # e.g. ">>> [3.12 | tutorial | Interactive Mode]" alone has none
 
 
 def strip_reasoning(answer: str) -> str:
@@ -45,3 +47,8 @@ def is_cited(meta: dict, answer: str) -> bool:
             if meta["title"].lower().startswith(title.strip().lower()):
                 return True
     return False
+
+
+def has_explanation(answer: str) -> bool:
+    """True if the answer says something besides its citation labels."""
+    return len(WORD.findall(CITATION.sub("", normalize_text(answer)))) >= MIN_EXPLANATION_WORDS

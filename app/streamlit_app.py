@@ -8,6 +8,7 @@ import os
 import streamlit as st
 
 from app.components.frame import footer, topbar
+from app.errors import failure_message
 from app.pipeline import index_size, load_css, load_pipeline, run_question
 from app.views.inspector import show_inspector
 from app.views.query import show_query
@@ -34,8 +35,8 @@ def main() -> None:
             slot = st.empty()
             try:
                 run_question(question, mode, version, slot)
-            except Exception as error:  # API quota or network problem: show it instead of crashing
-                st.error(f"The assistant failed: {error}")
+            except Exception as error:  # API quota, network problem or question refused: say so, do not crash
+                st.error(failure_message(error))
             slot.empty()
 
     result, trace = st.session_state.get("result"), st.session_state.get("trace", [])

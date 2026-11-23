@@ -2,7 +2,7 @@
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from src.graph.citations import cited_versions, is_refusal, normalize_citations, strip_reasoning
+from src.graph.citations import cited_versions, has_explanation, is_refusal, normalize_citations, strip_reasoning
 from src.graph.prompts import INTENT_RULES, NO_ANSWER, RETRY_RULE, SYSTEM_PROMPT
 from src.graph.sources import build_context, list_sources
 from src.graph.state import AssistantState
@@ -32,6 +32,8 @@ def answer_problem(state: AssistantState) -> str:
     if is_refusal(answer):
         return ("you said you don't know although documentation passages were retrieved: answer with what "
                 "they support, and refuse again only if they contain nothing relevant")
+    if not has_explanation(answer):
+        return "it only repeats source labels: answer the question in words, from the context"
     if not any(source["cited"] for source in state["sources"]):
         return "no statement cites a source label from the context"
     if wrong_versions:

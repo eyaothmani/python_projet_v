@@ -2,12 +2,12 @@
 from mcp.server.fastmcp import FastMCP
 
 from src.mcp_server.formatting import answer_payload, check_k, check_version, format_passage, json_text
+from src.validation import check_question
 
 mcp = FastMCP("Python Documentation Assistant")
 
 
-def ask(question: str, version: str = "auto", intent: str | None = None,
-        versions: list[str] | None = None) -> dict:
+def ask(question: str, version: str = "auto", intent: str | None = None, versions: list[str] | None = None) -> dict:
     from src.graph.runner import ask as run_assistant
 
     return run_assistant(question, version=version, intent=intent, versions=versions)
@@ -22,6 +22,7 @@ def retrieve(query: str, version: str, k: int = 5):
 @mcp.tool()
 def search_documentation(query: str, version: str, k: int = 5) -> str:
     """Search indexed Python documentation for a query in one supported version."""
+    check_question(query)
     check_version(version)
     check_k(k)
     documents = retrieve(query, version, k)

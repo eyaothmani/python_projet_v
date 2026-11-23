@@ -17,6 +17,7 @@ load_dotenv(ROOT_DIR / os.getenv("ENV_FILE", ".env"))
 
 def get_llm(temperature: float = 0.0) -> BaseChatModel:
     """Return the configured chat model (temperature 0 for reproducible answers)."""
+    load_dotenv(ROOT_DIR / os.getenv("ENV_FILE", ".env"))  # again: a .env created after start-up is read
     provider = os.getenv("LLM_PROVIDER", "openai").lower()
     model = os.getenv("LLM_MODEL")
     if not model:

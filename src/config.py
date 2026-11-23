@@ -19,6 +19,9 @@ COLLECTION_NAME = "python_docs"
 # Retrieval: "hybrid" (vector + BM25, default) or "vector" (baseline). See src/retrieval/retriever.py.
 RETRIEVAL_MODE = "hybrid"
 
+# Longest question accepted (web interface, CLI and MCP tools): a longer text only costs LLM quota.
+MAX_QUESTION_CHARS = 2000
+
 # Documentation versions supported by the assistant.
 VERSIONS = ["3.11", "3.12"]
 

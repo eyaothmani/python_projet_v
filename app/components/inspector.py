@@ -25,7 +25,7 @@ def inspector_source(source: dict, text: str, score: float | None) -> str:
              ("MODULE", source["module"]), ("RRF SCORE", f"{score:.4f}" if score is not None else "-")]
     grid = "".join(f'<div><div class="k mono">{k}</div><div class="v">{escape(str(v))}</div></div>' for k, v in cells)
     return f"""
-<div class="insp-row mono small"><span>get_section_metadata</span><span class="muted">200 OK</span></div>
+<div class="insp-row mono small"><span>Selected source</span><span class="muted">{escape(source["section_id"])}</span></div>
 <div class="chips">{version_chip(source["version"])}<span class="chip mono">{escape(page)}</span>{status}</div>
 <div class="insp-title">{escape(source["section"].split(" > ")[-1])}</div>
 <div class="small muted">&#128193; {escape(source["version"] + " / " + page + " / " + source["section"])}</div>
