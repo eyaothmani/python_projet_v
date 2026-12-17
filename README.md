@@ -3,10 +3,7 @@
 A RAG assistant that answers questions about the **Python 3.11** and **Python 3.12** documentation,
 always from the **correct version**, with citations. End-of-course project, *AI Engineering* module.
 
-**Documentation:** [architecture](docs/ARCHITECTURE.md) · [technical report (LaTeX)](report/main.tex) ·
-[demo script](docs/DEMO_SCRIPT.md) · [defense Q&A](docs/DEFENSE_QA.md) ·
-[specification (Word)](docs/Cahier_des_Charges.docx) · [team guide](docs/GUIDE_EQUIPE.md) ·
-[technical guide (FR)](docs/GUIDE_TECHNIQUE.md) · [presentation](docs/Presentation_soutenance.pptx)
+**Documentation:** [architecture](docs/ARCHITECTURE.md)
 
 ## Quickstart (5 commands)
 
@@ -255,7 +252,7 @@ app/                           streamlit_app.py, pipeline.py, errors.py, views/,
 scripts/                       ingest.py, ask.py, run_eval.py, demo_mcp_client.py
 tests/                         one file per topic + shared fakes (66 tests)
 eval/                          60 evaluation questions and results (CSV + Markdown)
-docs/, report/                 documentation (ARCHITECTURE.md), presentation, LaTeX report
+docs/                          documentation (ARCHITECTURE.md)
 .github/workflows/             tests on every push (GitHub Actions)
 data/, chroma_db/              generated data and indexes (not committed)
 ```
